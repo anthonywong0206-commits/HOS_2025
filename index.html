@@ -5,15 +5,19 @@
 <title>裕豐苑｜揀樓方格</title>
 <style>
 :root{font-family:system-ui,"PingFang HK","Microsoft JhengHei",sans-serif;background:#f3f2f7;color:#25203b;--purple:#4e357b;--line:#e3deee}*{box-sizing:border-box}body{margin:0}main{width:min(1200px,calc(100% - 24px));margin:20px auto 48px}header{background:linear-gradient(115deg,#332253,#60438a);color:#fff;border-radius:18px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}h1,h2,p{margin:0}header p{font-size:13px;color:#f2ebff}h1{font-size:clamp(25px,5vw,42px);margin:3px 0 8px}header strong{font-size:32px;display:block}header aside{white-space:nowrap;text-align:center;font-size:13px}section{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:14px;padding:14px}nav,.legend,.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}button,input,a.jump{font:inherit}button,a.jump{cursor:pointer;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--purple);min-height:44px;padding:5px 10px;font-weight:700}button[aria-pressed=true],a.jump{background:var(--purple);color:white}a.jump{margin-left:auto;display:inline-flex;align-items:center;text-decoration:none}button:focus-visible,input:focus-visible,a:focus-visible,.scroll:focus-visible{outline:3px solid #bf6c19;outline-offset:2px}input{border:1px solid #a69bb9;border-radius:7px;min-height:44px;padding:4px 8px;color:#25203b;background:#fff}.tools{margin:12px 0}.tools label{display:flex;align-items:center;gap:6px;font-size:14px}.tools input{width:140px}.legend{font-size:13px;margin-bottom:10px}.legend span{border-radius:5px;padding:3px 6px}.size0{background:#f0ddfb!important}.size1{background:#dfd4f3!important}.size2{background:#c7b3e6!important}.unavailable{background:#edeef1;color:#555865}.scroll{overflow:auto;max-height:65vh;border:1px solid var(--line);border-radius:9px}table{border-spacing:0;width:100%;text-align:center}#grid{min-width:max-content;font-size:14px}#grid td,#grid th{min-width:54px;padding:3px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);height:51px}#grid thead th{position:sticky;top:0;z-index:2;background:#eae3f4;height:36px}#grid tr>*:first-child{position:sticky;left:0;z-index:1;background:#eae3f4}#grid thead th:first-child{z-index:3}#grid td:empty{background:#faf9fd}button.cell{width:100%;position:relative;color:#2d2047;padding:4px;border-color:transparent;border-radius:5px}button.cell[aria-pressed=true]{outline:2px solid var(--purple);outline-offset:-2px}button.cell:focus-visible{outline:3px solid #bf6c19}button.cell small{display:block;font-size:12px;line-height:1}#grid .dim{opacity:.24}h2{font-size:21px}.note,#status{font-size:13px;color:#5a516c;margin:8px 0}#status{min-height:1.3em}#choices{margin-top:10px}#choices th,#choices td{padding:6px 3px;border-bottom:1px solid var(--line)}#choices th{font-size:14px;background:#eae3f4}.rank{width:60px;text-align:center}#choices button{min-width:48px}#shortlist{scroll-margin-top:10px}@media(max-width:520px){main{margin-top:12px}header{padding:14px 12px}header strong{font-size:26px}section{padding:9px}a.jump{margin-left:0}#grid td,#grid th{min-width:49px}.scroll{max-height:62vh}}
+button.cell.manual{background:#edeef1!important;color:#555865}
+#mode[aria-pressed=true]{background:#74441e;border-color:#74441e}
+#modeHint{padding:8px 10px;background:#fff2e6;border-radius:7px;color:#623a1f}
 </style>
 <main>
-<header><div><p>居屋 2025 · 東涌匯東街 12 號</p><h1>裕豐苑揀樓方格</h1><p>附件更新時間 · 2026年12月1日 18:21</p></div><aside><strong>812</strong>個可選單位</aside></header>
+<header><div><p>居屋 2025 · 東涌匯東街 12 號</p><h1>裕豐苑揀樓方格</h1><p>附件更新時間 · 2026年12月1日 18:21</p></div><aside><strong>812</strong>個可選單位（附件）</aside></header>
 <section aria-label="單位方格">
 <nav id="blocks" aria-label="選擇座數"><a class="jump" href="#shortlist" id="jump">心水名單（0）</a></nav>
-<div class="tools"><label>找單位 <input id="search" type="search" placeholder="例如 B907"></label></div>
+<div class="tools"><label>找單位 <input id="search" type="search" placeholder="例如 B907"></label><button id="mode" type="button" aria-pressed="false">標記不可選</button></div>
+<p id="modeHint" class="note" hidden>點擊方格標記為不可選，再點灰格可恢復。完成後關閉此模式，即可繼續加入心水單位。</p>
 <div class="legend"><span class="size0">較細</span><span class="size1">中型</span><span class="size2">較大</span><span class="unavailable">不可選</span><span>上下及左右滑動查看，點擊有色方格加入</span></div>
 <div class="scroll" id="scroll" tabindex="0" role="region" aria-label="樓層與室號單位方格"><table id="grid" aria-label="單位狀況"></table></div>
-<p class="note">彩色方格為附件所列可選單位。灰格為不可選單位，空格代表該樓層沒有列出該室號。</p>
+<p class="note">彩色方格為附件所列可選單位。灰格為不可選單位（包括手動標記），空格代表該樓層沒有列出該室號。</p>
 <p id="status" role="status"></p>
 </section>
 <section id="shortlist"><h2>心水名單</h2><p class="note">輸入新名次後按 Enter 或點一下其他位置。第 1 位最優先，其他單位會自動順移。次序儲存在同一瀏覽器。</p>
@@ -28,19 +32,31 @@ const layout = {"A":{"15":[1,2,3,4,5,6,7,8,9,10,11,12],"14":[2,3,4,5,6,7,8,9,10,
 const lookup = new Map(units.map(unit => [unit[0], unit]));
 const el = id => document.getElementById(id);
 const key = 'yu-fung-shortlist-v1';
+const blockedKey = 'yu-fung-unavailable-v1';
 const pad = door => String(door).padStart(2, '0');
 const labels = ['較細', '中型', '較大'];
 let block = 'A';
 let order = [];
+let editing = false;
+const blocked = new Set();
+try {
+  const previous = JSON.parse(localStorage.getItem(blockedKey));
+  if (Array.isArray(previous)) {
+    for (const id of previous) if (lookup.has(id)) blocked.add(id);
+  }
+} catch {
+  el('status').textContent = '未能讀取已儲存的手動標記。';
+}
 try {
   const previous = JSON.parse(localStorage.getItem(key));
-  if (Array.isArray(previous)) order = [...new Set(previous.filter(id => lookup.has(id)))];
+  if (Array.isArray(previous)) order = [...new Set(previous.filter(id => lookup.has(id) && !blocked.has(id)))];
 } catch {
   el('status').textContent = '未能讀取已儲存的心水名單。';
 }
 
-function save(message, location) {
+function save(message, location, updateBlocked = false) {
   try {
+    if (updateBlocked) localStorage.setItem(blockedKey, JSON.stringify([...blocked]));
     localStorage.setItem(key, JSON.stringify(order));
   } catch {
     message += ' 未能儲存至瀏覽器。';
@@ -53,9 +69,15 @@ function save(message, location) {
 function syncRanks() {
   const ranks = new Map(order.map((id, index) => [id, index + 1]));
   for (const button of el('grid').querySelectorAll('button')) {
-    const rank = ranks.get(button.dataset.unit);
-    button.setAttribute('aria-pressed', String(Boolean(rank)));
-    button.querySelector('small').textContent = rank ? '第 ' + rank + ' 位' : '';
+    const id = button.dataset.unit;
+    const rank = ranks.get(id);
+    const unavailable = blocked.has(id);
+    const size = labels[lookup.get(id)[3]];
+    button.classList.toggle('manual', unavailable);
+    button.setAttribute('aria-disabled', String(unavailable && !editing));
+    button.setAttribute('aria-pressed', String(editing ? unavailable : Boolean(rank)));
+    button.setAttribute('aria-label', id + ' ' + size + (unavailable ? ' 手動標記不可選' : ' 可選'));
+    button.querySelector('small').textContent = unavailable ? '不可選' : rank ? '第 ' + rank + ' 位' : '';
   }
   el('jump').textContent = '心水名單（' + order.length + '）';
 }
@@ -134,9 +156,29 @@ function applySearch(switchBlock) {
   el('status').textContent = query && !first ? '本座沒有符合搜尋的可選單位。' : '';
 }
 el('search').addEventListener('input', () => applySearch(true));
+el('mode').addEventListener('click', () => {
+  editing = !editing;
+  el('mode').setAttribute('aria-pressed', String(editing));
+  el('modeHint').hidden = !editing;
+  syncRanks();
+});
+
 el('grid').addEventListener('click', event => {
   const id = event.target.closest('button[data-unit]')?.dataset.unit;
   if (!id) return;
+  if (editing) {
+    if (blocked.delete(id)) {
+      save('已恢復 ' + id + ' 為可選。', 'status', true);
+    } else {
+      blocked.add(id);
+      const index = order.indexOf(id);
+      if (index !== -1) order.splice(index, 1);
+      const removed = index === -1 ? '' : '，已從心水名單移除';
+      save('已標記 ' + id + ' 為不可選' + removed + '。', 'status', true);
+    }
+    return;
+  }
+  if (blocked.has(id)) return;
   if (order.includes(id)) {
     el('status').textContent = id + ' 已在心水名單第 ' + (order.indexOf(id) + 1) + ' 位。';
     return;
