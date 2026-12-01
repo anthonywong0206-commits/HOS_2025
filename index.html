@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>裕豐苑｜揀樓查閱</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./data.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap brand"><span class="logo" aria-hidden="true">裕</span><div>裕豐苑<strong>居屋 2025</strong></div></div></header>
+<main class="wrap">
+  <section class="hero">
+    <div><p class="address">東涌 · 匯東街 12 號</p><h1>裕豐苑揀樓表</h1><p class="date">附件更新時間 · 2026年12月1日 18:21</p></div>
+    <div class="total"><b>812</b><span>個可選單位</span></div>
+  </section>
+  <nav class="tabs" aria-label="檢視模式">
+    <button id="browse" aria-pressed="true">可選單位</button>
+    <button id="shortlist" aria-pressed="false">心水次序 <span id="savedCount">0</span></button>
+  </nav>
+  <section class="panel" aria-label="揀樓表">
+    <div id="filters">
+      <div id="blocks" class="blocks" aria-label="按座數篩選"></div>
+      <div class="fields">
+        <label>搜尋單位<input id="search" type="search" placeholder="例如 B907 或 907"></label>
+        <label>面積組別<select id="size"><option value="">所有面積</option><option value="0">較細</option><option value="1">中型</option><option value="2">較大</option></select></label>
+        <label>最低樓層<input id="floor" type="number" min="0" step="1" inputmode="numeric" placeholder="不限"></label>
+      </div>
+    </div>
+    <div class="summary"><span id="summary" role="status"></span><span id="hint"></span></div>
+    <table>
+      <thead><tr><th scope="col">單位</th><th scope="col">實用面積組別</th><th scope="col" id="actionLabel">心水次序</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="pager" class="pager"><button id="prev">上一頁</button><span id="page"></span><button id="next">下一頁</button></div>
+  </section>
+  <p class="foot">可選狀態以附件更新時為準。面積為 PDF 圖例的組別範圍，由平方米換算至平方呎並四捨五入。心水次序儲存在目前瀏覽器。</p>
+  <p id="notice" role="status"></p>
+</main>
+</body>
+</html>
